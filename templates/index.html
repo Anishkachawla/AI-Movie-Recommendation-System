@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Recommender</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Movie Recommendation System 🎬</h1>
+        <form method="POST">
+            <input type="text" name="movie" placeholder="Enter a movie name" required />
+            <button type="submit">Recommend</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if recommendations %}
+            <h2>Top Recommendations for "{{ movie_name }}"</h2>
+            <ul>
+                {% for rec in recommendations %}
+                    <li>
+                        <strong>{{ rec.title }}</strong> (Rating: {{ rec.rating | round(2) }})
+                         Predicted Score: {{ predicted | round(2)}}
+                        {% if rec.genres %}— <span class="genres">{{ rec.genres }}</span>{% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <div class="ratings">
+                <p><strong>Predicted Rating:</strong> {{ predicted | round(2) }}</p>
+                <p><strong>Actual Rating for "{{ movie_name }}":</strong> {% if actual is not none %}{{ actual | round(2) }}{% else %}N/A{% endif %}</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
